@@ -1,11 +1,10 @@
-use schemars::JsonSchema;
-use serde::{Deserialize, Serialize};
+use cosmwasm_schema::{cw_serde, QueryResponses};
 
 use cosmwasm_std::{Decimal, Uint128};
 
 use cw20::{Denom, Expiration};
 
-#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, JsonSchema)]
+#[cw_serde]
 pub struct InstantiateMsg {
     pub token1_denom: Denom,
     pub token2_denom: Denom,
@@ -17,14 +16,13 @@ pub struct InstantiateMsg {
     pub lp_fee_percent: Decimal,
 }
 
-#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Eq, JsonSchema)]
+#[cw_serde]
 pub enum TokenSelect {
     Token1,
     Token2,
 }
 
-#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, JsonSchema)]
-#[serde(rename_all = "snake_case")]
+#[cw_serde]
 pub enum ExecuteMsg {
     AddLiquidity {
         token1_amount: Uint128,
@@ -71,23 +69,28 @@ pub enum ExecuteMsg {
     },
 }
 
-#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Eq, JsonSchema)]
-#[serde(rename_all = "snake_case")]
+#[cw_serde]
+#[derive(QueryResponses)]
 pub enum QueryMsg {
     /// Implements CW20. Returns the current balance of the given address, 0 if unset.
+    #[returns(cw20::BalanceResponse)]
     Balance {
         address: String,
     },
+    #[returns(InfoResponse)]
     Info {},
+    #[returns(Token1ForToken2PriceResponse)]
     Token1ForToken2Price {
         token1_amount: Uint128,
     },
+    #[returns(Token2ForToken1PriceResponse)]
     Token2ForToken1Price {
         token2_amount: Uint128,
     },
+    #[returns(FeeResponse)]
     Fee {},
 }
-#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Eq, JsonSchema)]
+#[cw_serde]
 pub struct MigrateMsg {
     pub owner: Option<String>,
     pub protocol_fee_recipient: String,
@@ -96,7 +99,7 @@ pub struct MigrateMsg {
     pub freeze_pool: bool,
 }
 
-#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, JsonSchema)]
+#[cw_serde]
 pub struct InfoResponse {
     pub token1_reserve: Uint128,
     pub token1_denom: Denom,
@@ -106,7 +109,7 @@ pub struct InfoResponse {
     pub lp_token_address: String,
 }
 
-#[derive(Serialize, Deserialize, Clone, Debug, Eq, PartialEq, JsonSchema)]
+#[cw_serde]
 pub struct FeeResponse {
     pub owner: Option<String>,
     pub lp_fee_percent: Decimal,
@@ -114,12 +117,12 @@ pub struct FeeResponse {
     pub protocol_fee_recipient: String,
 }
 
-#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Eq, JsonSchema)]
+#[cw_serde]
 pub struct Token1ForToken2PriceResponse {
     pub token2_amount: Uint128,
 }
 
-#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Eq, JsonSchema)]
+#[cw_serde]
 pub struct Token2ForToken1PriceResponse {
     pub token1_amount: Uint128,
 }

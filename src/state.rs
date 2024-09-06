@@ -1,5 +1,4 @@
-use schemars::JsonSchema;
-use serde::{Deserialize, Serialize};
+use cosmwasm_schema::cw_serde;
 
 use cosmwasm_std::{Addr, Decimal, Uint128};
 use cw20::Denom;
@@ -7,7 +6,7 @@ use cw_storage_plus::Item;
 
 pub const LP_TOKEN: Item<Addr> = Item::new("lp_token");
 
-#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, JsonSchema)]
+#[cw_serde]
 pub struct Token {
     pub reserve: Uint128,
     pub denom: Denom,
@@ -18,7 +17,7 @@ pub const TOKEN2: Item<Token> = Item::new("token2");
 
 pub const OWNER: Item<Option<Addr>> = Item::new("owner");
 
-#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Eq, JsonSchema)]
+#[cw_serde]
 pub struct Fees {
     pub protocol_fee_recipient: Addr,
     pub protocol_fee_percent: Decimal,

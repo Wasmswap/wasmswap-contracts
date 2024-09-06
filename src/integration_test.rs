@@ -2,7 +2,7 @@
 
 use std::borrow::BorrowMut;
 
-use cosmwasm_std::{coins, to_binary, Addr, Coin, CosmosMsg, Decimal, Empty, Uint128, WasmMsg};
+use cosmwasm_std::{coins, to_json_binary, Addr, Coin, CosmosMsg, Decimal, Empty, Uint128, WasmMsg};
 use cw0::Expiration;
 
 use crate::{error::ContractError, msg::MigrateMsg};
@@ -559,7 +559,7 @@ fn migrate() {
             CosmosMsg::Wasm(WasmMsg::Migrate {
                 contract_addr: amm_addr.to_string(),
                 new_code_id: amm_id,
-                msg: to_binary(&migrate_msg).unwrap(),
+                msg: to_json_binary(&migrate_msg).unwrap(),
             }),
         )
         .unwrap();
@@ -628,7 +628,7 @@ fn migrate_and_freeze_pool() {
             CosmosMsg::Wasm(WasmMsg::Migrate {
                 contract_addr: amm_addr.to_string(),
                 new_code_id: amm_id,
-                msg: to_binary(&migrate_msg).unwrap(),
+                msg: to_json_binary(&migrate_msg).unwrap(),
             }),
         )
         .unwrap();

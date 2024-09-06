@@ -1,8 +1,4 @@
-use cosmwasm_std::{
-    attr, entry_point, to_binary, Addr, Binary, BlockInfo, Coin, CosmosMsg, Decimal, Deps, DepsMut,
-    Env, MessageInfo, Reply, Response, StdError, StdResult, SubMsg, Uint128, Uint256, Uint512,
-    WasmMsg,
-};
+use cosmwasm_std::{attr, entry_point, to_json_binary, Addr, Binary, BlockInfo, Coin, CosmosMsg, Decimal, Deps, DepsMut, Env, MessageInfo, Reply, Response, StdError, StdResult, SubMsg, Uint128, Uint256, Uint512, WasmMsg};
 use cw0::parse_reply_instantiate_data;
 use cw2::set_contract_version;
 use cw20::Denom::Cw20;
@@ -79,7 +75,7 @@ pub fn instantiate(
         funds: vec![],
         admin: None,
         label: "lp_token".to_string(),
-        msg: to_binary(&cw20_base::msg::InstantiateMsg {
+        msg: to_json_binary(&cw20_base::msg::InstantiateMsg {
             name: "WasmSwap_Liquidity_Token".into(),
             symbol: "wslpt".into(),
             decimals: 6,
@@ -393,7 +389,7 @@ fn mint_lp_tokens(
     };
     Ok(WasmMsg::Execute {
         contract_addr: lp_token_address.to_string(),
-        msg: to_binary(&mint_msg)?,
+        msg: to_json_binary(&mint_msg)?,
         funds: vec![],
     }
     .into())
@@ -446,7 +442,7 @@ fn get_cw20_transfer_from_msg(
     };
     let exec_cw20_transfer = WasmMsg::Execute {
         contract_addr: token_addr.into(),
-        msg: to_binary(&transfer_cw20_msg)?,
+        msg: to_json_binary(&transfer_cw20_msg)?,
         funds: vec![],
     };
     let cw20_transfer_cosmos_msg: CosmosMsg = exec_cw20_transfer.into();
@@ -467,7 +463,7 @@ fn get_cw20_increase_allowance_msg(
     };
     let exec_allowance = WasmMsg::Execute {
         contract_addr: token_addr.into(),
-        msg: to_binary(&increase_allowance_msg)?,
+        msg: to_json_binary(&increase_allowance_msg)?,
         funds: vec![],
     };
     Ok(exec_allowance.into())
@@ -613,7 +609,7 @@ fn get_burn_msg(contract: &Addr, owner: &Addr, amount: Uint128) -> StdResult<Cos
     };
     Ok(WasmMsg::Execute {
         contract_addr: contract.to_string(),
-        msg: to_binary(&msg)?,
+        msg: to_json_binary(&msg)?,
         funds: vec![],
     }
     .into())
@@ -631,7 +627,7 @@ fn get_cw20_transfer_to_msg(
     };
     let exec_cw20_transfer = WasmMsg::Execute {
         contract_addr: token_addr.into(),
-        msg: to_binary(&transfer_cw20_msg)?,
+        msg: to_json_binary(&transfer_cw20_msg)?,
         funds: vec![],
     };
     let cw20_transfer_cosmos_msg: CosmosMsg = exec_cw20_transfer.into();
@@ -922,7 +918,7 @@ pub fn execute_pass_through_swap(
     msgs.push(
         WasmMsg::Execute {
             contract_addr: output_amm_address.into(),
-            msg: to_binary(&swap_msg)?,
+            msg: to_json_binary(&swap_msg)?,
             funds: match transfer_token.denom {
                 Denom::Cw20(_) => vec![],
                 Denom::Native(denom) => vec![Coin {
@@ -960,15 +956,15 @@ pub fn execute_pass_through_swap(
 #[cfg_attr(not(feature = "library"), entry_point)]
 pub fn query(deps: Deps, _env: Env, msg: QueryMsg) -> StdResult<Binary> {
     match msg {
-        QueryMsg::Balance { address } => to_binary(&query_balance(deps, address)?),
-        QueryMsg::Info {} => to_binary(&query_info(deps)?),
+        QueryMsg::Balance { address } => to_json_binary(&query_balance(deps, address)?),
+        QueryMsg::Info {} => to_json_binary(&query_info(deps)?),
         QueryMsg::Token1ForToken2Price { token1_amount } => {
-            to_binary(&query_token1_for_token2_price(deps, token1_amount)?)
+            to_json_binary(&query_token1_for_token2_price(deps, token1_amount)?)
         }
         QueryMsg::Token2ForToken1Price { token2_amount } => {
-            to_binary(&query_token2_for_token1_price(deps, token2_amount)?)
+            to_json_binary(&query_token2_for_token1_price(deps, token2_amount)?)
         }
-        QueryMsg::Fee {} => to_binary(&query_fee(deps)?),
+        QueryMsg::Fee {} => to_json_binary(&query_fee(deps)?),
     }
 }
 
@@ -1056,7 +1052,8 @@ pub fn reply(deps: DepsMut, _env: Env, msg: Reply) -> Result<Response, ContractE
     }
 }
 
-#[cfg_attr(not(feature = "library"), entry_point)]
+#[cfg_attr(not(feature = "library"),
+    entry_point)]
 pub fn migrate(deps: DepsMut, _env: Env, msg: MigrateMsg) -> Result<Response, ContractError> {
     let owner = match msg.owner {
         None => None,

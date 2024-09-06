@@ -16,3 +16,7 @@
 
 /scripts/deploy_uni.sh
 /scripts/deploy_uni_old.sh
+
+# raw json schema files
+**/raw/*.json
+
