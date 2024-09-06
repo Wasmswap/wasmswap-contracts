@@ -1,8 +1,8 @@
 [package]
 name = "wasmswap"
-version = "1.2.0"
+version = "1.3.0"
 authors = ["ben2x4 <ben2x4@protonmail.com>"]
-edition = "2018"
+edition = "2021"
 description = "Cosmwasm AMM"
 license = "Apache-2.0"
 repository = "https://github.com/Wasmswap/wasmswap-contracts"
