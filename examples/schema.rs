@@ -1,9 +1,6 @@
-use cosmwasm_schema::{write_api};
+use cosmwasm_schema::write_api;
 
-use wasmswap::msg::{
-    ExecuteMsg, InstantiateMsg, MigrateMsg, QueryMsg
-    ,
-};
+use wasmswap::msg::{ExecuteMsg, InstantiateMsg, MigrateMsg, QueryMsg};
 
 fn main() {
     write_api! {

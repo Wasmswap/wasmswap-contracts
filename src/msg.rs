@@ -74,19 +74,13 @@ pub enum ExecuteMsg {
 pub enum QueryMsg {
     /// Implements CW20. Returns the current balance of the given address, 0 if unset.
     #[returns(cw20::BalanceResponse)]
-    Balance {
-        address: String,
-    },
+    Balance { address: String },
     #[returns(InfoResponse)]
     Info {},
     #[returns(Token1ForToken2PriceResponse)]
-    Token1ForToken2Price {
-        token1_amount: Uint128,
-    },
+    Token1ForToken2Price { token1_amount: Uint128 },
     #[returns(Token2ForToken1PriceResponse)]
-    Token2ForToken1Price {
-        token2_amount: Uint128,
-    },
+    Token2ForToken1Price { token2_amount: Uint128 },
     #[returns(FeeResponse)]
     Fee {},
 }

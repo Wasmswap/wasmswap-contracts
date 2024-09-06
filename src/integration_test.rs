@@ -2,7 +2,9 @@
 
 use std::borrow::BorrowMut;
 
-use cosmwasm_std::{coins, to_json_binary, Addr, Coin, CosmosMsg, Decimal, Empty, Uint128, WasmMsg};
+use cosmwasm_std::{
+    coins, to_json_binary, Addr, Coin, CosmosMsg, Decimal, Empty, Uint128, WasmMsg,
+};
 use cw0::Expiration;
 
 use crate::{error::ContractError, msg::MigrateMsg};
