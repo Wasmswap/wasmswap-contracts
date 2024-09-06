@@ -1,6 +1,4 @@
-use std::fs::create_dir_all;
-
-use cosmwasm_schema::{remove_schemas, write_api};
+use cosmwasm_schema::{write_api};
 
 use wasmswap::msg::{
     ExecuteMsg, InstantiateMsg, MigrateMsg, QueryMsg
